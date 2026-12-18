@@ -1,3 +1,5 @@
+const API_BASE = import.meta.env.VITE_API_URL || '/api';
+
 function getTgId() {
   const tg = window.Telegram?.WebApp;
   if (tg?.initDataUnsafe?.user?.id) {
@@ -9,7 +11,7 @@ function getTgId() {
 
 async function request(path, options = {}) {
   const tgId = getTgId();
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_BASE}${path}`, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
