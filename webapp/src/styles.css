@@ -1,0 +1,427 @@
+* { box-sizing: border-box; }
+
+:root {
+  --bg: #FFF7F0;
+  --card: #FFFFFF;
+  --text: #2B2320;
+  --muted: #9B8F87;
+  --accent: #FF9B6A;
+  --accent-dark: #F07A44;
+  --accent-soft: #FFE7DA;
+  --danger: #E5484D;
+  --danger-bg: #FFE5E5;
+  --radius: 18px;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.plush-face {
+  font-size: 56px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.greeting {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- ОБЩЕЕ ДЛЯ КАРТОЧЕК ---------- */
+.card-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* ---------- КОД ---------- */
+.code-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.code-value {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: var(--accent-dark);
+  margin-bottom: 12px;
+  font-family: 'SF Mono', Menlo, monospace;
+  user-select: all;
+}
+
+.btn-ghost {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  border: none;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.btn-ghost:active { transform: scale(0.97); }
+
+/* ---------- ВВОД КОДА ---------- */
+.join-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.join-form {
+  display: flex;
+  gap: 8px;
+}
+
+.code-input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 2px solid #EFE5DD;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-align: center;
+  text-transform: uppercase;
+  font-family: 'SF Mono', Menlo, monospace;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+  min-width: 0;
+}
+
+.code-input:focus { border-color: var(--accent); }
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-primary:active { transform: scale(0.97); }
+.btn-primary:disabled {
+  background: #E5DDD6;
+  color: #B5A99F;
+  cursor: not-allowed;
+}
+
+.btn-primary.small {
+  padding: 10px 16px;
+  font-size: 14px;
+  width: auto;
+}
+
+.form-error {
+  margin-top: 10px;
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ---------- ПАРЫ ---------- */
+.pairs-section { margin-top: 8px; }
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.section-title h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.badge {
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.empty-state {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 32px 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.empty-emoji {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  margin: 4px 0;
+  font-size: 15px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.empty-hint {
+  font-size: 13px !important;
+  color: var(--muted) !important;
+  font-weight: 400 !important;
+  margin-top: 8px !important;
+  line-height: 1.5;
+}
+
+/* ---------- КАРТОЧКА ПАРЫ ---------- */
+.pair-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+.pair-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.pair-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.pair-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ---------- ПЛЮШ ЖИВ ---------- */
+.plushie-alive {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--accent-soft);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.plushie-emoji {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.plushie-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.plushie-state {
+  font-size: 12px;
+  color: var(--accent-dark);
+  opacity: 0.75;
+  margin-top: 2px;
+}
+
+/* ---------- ПЛЮШ УШЁЛ ---------- */
+.plushie-gone-box {
+  background: var(--danger-bg);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+}
+
+.gone-text {
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* ---------- ЦЕНТР ---------- */
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.error { color: var(--danger); }
+
+.form-info {
+  margin-top: 10px;
+  color: #2A7A3F;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ---------- КЛИКАБЕЛЬНАЯ ПАРА ---------- */
+.pair-card.clickable {
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.15s;
+}
+.pair-card.clickable:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+.pair-card.clickable:active {
+  transform: scale(0.99);
+}
+.pair-card.clickable .pair-header {
+  margin-bottom: 0;
+}
+.chevron {
+  margin-left: auto;
+  font-size: 26px;
+  color: #C7B8AD;
+  line-height: 1;
+}
+
+/* ---------- ЭКРАН ПЛЮША ---------- */
+.back-btn {
+  background: transparent;
+  border: none;
+  color: var(--accent-dark);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 6px 0;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.plushie-screen {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 32px 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.plushie-big {
+  font-size: 96px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.plushie-status-big {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+
+.status-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #F5ECE5;
+  font-size: 14px;
+}
+.status-row:last-of-type { border-bottom: none; }
+.status-label { color: var(--muted); }
+.status-value { font-weight: 600; }
+.status-value.ok { color: #2A7A3F; }
+.status-value.warn { color: var(--danger); }
+.status-hint {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.plushie-gone-box.big {
+  padding: 28px 20px;
+  text-align: center;
+}
+.gone-text.big {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+.gone-hint {
+  font-size: 13px;
+  color: var(--danger);
+  opacity: 0.85;
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+
+/* ---------- ОЖИДАНИЕ ПАРТНЁРА ---------- */
+.pending-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #FFF4DC;
+  color: #946200;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}

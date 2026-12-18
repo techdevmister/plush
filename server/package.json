@@ -1,0 +1,17 @@
+{
+  "name": "plush-server",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "grammy": "^1.30.0",
+    "express": "^4.19.0",
+    "node-sqlite3-wasm": "^0.8.24",
+    "node-cron": "^3.0.3",
+    "dotenv": "^16.4.5"
+  }
+}
